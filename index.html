@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8fb">
+  <meta name="theme-color" content="#fff2f3">
   <meta name="description" content="A tiny question, made with a whole lot of love.">
   <meta property="og:title" content="A little question for you 💗">
   <meta property="og:description" content="Someone has a very important question to ask you...">
@@ -273,6 +273,177 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    /* Clay letter / candy-glass refresh — use only lightweight surface and tactile feedback.
+       The chase button remains viewport-positioned; do not transform its ancestors. */
+    :root {
+      --ink: #3c263b;
+      --pink: #d72e76;
+      --pink-dark: #a91c57;
+      --paper: #fff8f7;
+      --shadow: 0 26px 55px rgba(114, 34, 74, .13), 0 6px 0 #f4c8d8;
+    }
+    body {
+      min-height: 100svh;
+      padding: max(26px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse at 50% 45%, #fff6ec 0, transparent 58%),
+        radial-gradient(circle at 10% 15%, #fbd7e6 0, transparent 42%),
+        radial-gradient(circle at 90% 86%, #d7f4e8 0, transparent 38%),
+        linear-gradient(145deg,#fff2f3,#fde5ee 51%,#eef9ed);
+      background-size: auto;
+    }
+    html { overflow-x: clip; }
+    .scene { width: min(100%, 480px); min-width:0; animation-duration: .36s; }
+    .card {
+      padding: 24px 34px 30px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #fffcf9, #fff3f5 55%, #fce6ef);
+      border: 2px solid #fff;
+      box-shadow: var(--shadow), inset 0 0 0 4px #f9dce4, inset 0 8px 12px rgba(255,255,255,.9);
+      /* Keep No's viewport coordinates stable. */
+      overflow: visible;
+    }
+    .card::before {
+      width: 62px; height: 62px; right: 15px; top: 15px;
+      background: linear-gradient(150deg,#ffe4ed,#f9acd0);
+      box-shadow: inset 2px 2px 3px #fff9, inset -2px -3px 6px #be51864a, 1px 3px 6px #b05a7b18;
+      opacity: .75;
+      border-radius: 20px;
+      content: "♥";
+      display: grid; place-items: center;
+      font-size: 29px; color: #ad2960;
+      transform: rotate(11deg); pointer-events:none;
+    }
+    .letter-kicker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 5px 0 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: #8d2a50;
+      background: #fce1ea;
+      border: 1px solid #f5c6d8;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 850;
+      letter-spacing: 1.6px;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .mascot {
+      width: 152px; height: 140px;
+      margin: 0 auto 15px;
+      /* Animate the bear instead of the surface, so targets never drift. */
+      animation: none;
+      border-radius: 48%;
+      background: radial-gradient(ellipse,#fffdfb 10%,#ffefd9 60%,#fbd7d9 100%);
+      box-shadow: inset 0 3px 10px #ffe9dc, inset 0 -4px 14px #eab4ac40, 0 3px 0 #fff;
+    }
+    .mascot svg { padding: 2px; filter: drop-shadow(0 3px 2px #9564402a); animation: bob 3.1s ease-in-out infinite; }
+    h1 {
+      font-size: clamp(26px, 7.2vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -.95px;
+      overflow-wrap: anywhere;
+      margin: 8px 0 13px;
+    }
+    .subtitle { color: #68495b; font-size: 15px; line-height: 1.55; }
+    .actions { margin: 28px auto 10px; }
+    .btn {
+      min-height: 48px; font-size: 15px;
+      line-height: 1.25;
+      border: 1px solid transparent;
+      transition: transform .16s cubic-bezier(.22,.8,.25,1), box-shadow .16s ease, background-color .18s,
+        font-size .24s ease, padding .24s ease, min-height .24s ease, min-width .24s ease;
+    }
+    .yes, .primary, .secondary {
+      color:#fff;
+      background: linear-gradient(140deg,#df3478,#b71d5a);
+      border-color:#af2156;
+      box-shadow: 0 5px 0 #8d1646, 0 8px 18px #9d215640, inset 0 2px 0 #ffffff48;
+    }
+    .yes { min-width: 110px; min-height:44px; }
+    .secondary { background: linear-gradient(140deg,#a92f62,#8d224f); }
+    .no.no-floater {
+      min-width: 88px; width: 88px; min-height: 44px;
+      padding: 8px 9px; font-size: 13px;
+      background: linear-gradient(145deg,#ecfff6,#d0f1e2);
+      color:#33594c; border-color:#a9dbc5;
+      box-shadow: 0 3px 0 #9ccbb7, 0 6px 10px #3d69621c, inset 0 1px 1px #fff;
+      transition: left .14s ease, top .14s ease;
+    }
+    .tiny-note { color: #8d3d61; font-size: 12px; line-height: 1.5; margin-top: 19px; min-height: 18px; }
+    .footer { color:#735969; line-height: 1.65; font-size:12px; margin-top:30px; }
+    .footer-contact { color:#735969; }
+    .footer-copyright { color:#735969; font-size:10px; }
+    .sparkle { color:#b3577d; filter:none; }
+    .sparkle.one { left:0; top:-3%; }
+    .sparkle.two { right:0; top:19%; }
+    .sparkle.three { left:0; }
+    .sparkle.four { right:0; }
+    .success-card { padding-top: 25px; animation: scene-fade .24s ease both; }
+    .success-title { color:#a91c57; font-size:clamp(26px,7vw,34px); }
+    .success-subtitle { margin-bottom:18px; }
+    .party-art {
+      width: min(100%, 330px); border: 4px solid #fff; border-radius:26px;
+      box-shadow: 0 5px 0 #e4a5c0, 0 12px 22px #ae2a6130;
+    }
+    .success-actions { margin-top:26px; gap:12px; }
+    .success-actions .btn { font-size:13px; min-height:48px; }
+    .message { color:#8d2756; font-size:12px; }
+    .modal-backdrop {
+      background:#41253e65;
+      overflow:auto; align-items:center;
+      padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+    }
+    .modal {
+      border:2px solid white; border-radius:30px; padding:30px 25px;
+      background:linear-gradient(155deg,#fffafa,#fbe8ef);
+      box-shadow:0 12px 0 #eab4ca, 0 24px 65px #41253e50,inset 0 0 0 3px #f4d2df;
+      animation: arrive .24s cubic-bezier(.22,.8,.25,1) both;
+    }
+    .modal h2 { color:var(--ink); }
+    .modal p { color:#68495b; font-size:14px; }
+    .modal input {
+      min-height:50px; border:1px solid #d6a9bd;
+      border-radius:14px; font-size:16px; box-shadow:inset 0 2px 5px #b87c9212;
+    }
+    .modal input::placeholder { color:#836676; }
+    .cancel { background: #f4dfE8; border-color:#d7b5c6; color:#654458; box-shadow:0 3px 0 #d1a9bc; }
+    .btn:focus-visible, input:focus-visible, .footer a:focus-visible { outline:3px solid #8d1646; outline-offset:3px; }
+    .btn:disabled { opacity:.72; cursor:wait; transform:none; }
+    .btn:not(.no):not(:disabled):active {
+      transform:translateY(3px) scale(.98);
+      box-shadow: 0 2px 0 #8d1646, inset 0 1px 0 #ffffff30;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .yes:not(:disabled):hover, .primary:not(:disabled):hover, .secondary:not(:disabled):hover {
+        transform:translateY(-2px);
+        box-shadow:0 7px 0 #8d1646, 0 10px 18px #9d215640, inset 0 2px 0 #ffffff48;
+      }
+    }
+    @media (max-width:420px) {
+      body { padding: 22px 14px 19px; padding-bottom:max(19px,env(safe-area-inset-bottom)); }
+      .card { padding:20px 19px 26px; border-radius:32px; }
+      .card::before { width:44px; height:44px; font-size:22px; top:12px; right:11px; border-radius:13px; }
+      .letter-kicker { margin-bottom:10px; font-size:10px; padding:7px 11px; }
+      .mascot { width:132px; height:123px; }
+      .footer { margin-top:24px; }
+      .success-actions { gap:9px; }
+      .success-actions .btn { padding:10px 9px; }
+    }
+    @media (max-width:350px) {
+      .card::before { width:29px;height:29px;font-size:15px;border-radius:9px;right:9px;top:9px; }
+      .success-actions { grid-template-columns:1fr; }
+      .modal-actions .btn { padding-inline:9px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .scene, .modal, .mascot svg, .sparkle { animation:none !important; }
+      .btn, .no.no-floater { transition:none !important; }
+    }
   </style>
 </head>
 <body>
@@ -283,6 +454,7 @@
     <span class="sparkle four" aria-hidden="true">♥</span>
 
     <section class="card" id="questionCard" aria-labelledby="questionTitle">
+      <div class="letter-kicker" aria-hidden="true">♡ &nbsp; A little love note</div>
       <div class="mascot" aria-hidden="true">
         <svg viewBox="0 0 170 145" role="img" aria-label="A cute little bear with a heart">
           <g transform="translate(6 9)">
@@ -312,6 +484,7 @@
     </section>
 
     <section class="card success-card" id="successCard" hidden aria-labelledby="successTitle">
+      <div class="letter-kicker" aria-hidden="true">♡ &nbsp; A happy little moment</div>
       <h1 class="success-title" id="successTitle">Yayy! You said YES! 💕</h1>
       <p class="subtitle success-subtitle">Knew you’d say yes <span aria-hidden="true">🥹</span></p>
       <div class="party-art" aria-label="A little bear celebrating with hearts" role="img">
